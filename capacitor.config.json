@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.kiwebapp",
+  "appName": "KIWebApp",
+  "webDir": "frontend/dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
