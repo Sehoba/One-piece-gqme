@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PS4 Web Game</title>
+<style>
+html,body{margin:0;padding:0;background:#111;color:#fff;font-family:Arial,sans-serif;text-align:center}h1{font-size:24px;margin:18px 0 8px}p{margin:6px 12px 14px}canvas{display:block;margin:0 auto;background:#202020;border:2px solid #777;max-width:94vw;height:auto}.pad{margin:16px auto;width:240px}.pad button{width:70px;height:48px;margin:3px;font-size:22px}.row{white-space:nowrap}.status{font-size:14px;color:#ddd;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Mein Web-Spiel</h1>
+<p>Steuerung: Pfeiltasten, Gamepad falls vom Browser unterstützt, oder die Bildschirmtasten.</p>
+<canvas id="game" width="640" height="360"></canvas>
+<div class="pad">
+  <div class="row"><button id="up">▲</button></div>
+  <div class="row"><button id="left">◀</button><button id="down">▼</button><button id="right">▶</button></div>
+</div>
+<div id="status" class="status">Bereit.</div>
+<script>
+(function(){
+  var canvas=document.getElementById('game');
+  var ctx=canvas.getContext('2d');
+  var status=document.getElementById('status');
+  var px=305,py=165,size=30,speed=4;
+  var keys={left:false,right:false,up:false,down:false};
+
+  function clamp(){
+    if(px<0)px=0;if(py<0)py=0;
+    if(px>canvas.width-size)px=canvas.width-size;
+    if(py>canvas.height-size)py=canvas.height-size;
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#fff';
+    ctx.fillRect(px,py,size,size);
+  }
+  function keyName(code,on){
+    if(code===37)keys.left=on;
+    if(code===39)keys.right=on;
+    if(code===38)keys.up=on;
+    if(code===40)keys.down=on;
+  }
+  document.addEventListener('keydown',function(e){keyName(e.keyCode,true);});
+  document.addEventListener('keyup',function(e){keyName(e.keyCode,false);});
+
+  function bindButton(id,name){
+    var b=document.getElementById(id);
+    function on(e){keys[name]=true;if(e&&e.preventDefault)e.preventDefault();}
+    function off(e){keys[name]=false;if(e&&e.preventDefault)e.preventDefault();}
+    b.addEventListener('mousedown',on);b.addEventListener('mouseup',off);b.addEventListener('mouseleave',off);
+    b.addEventListener('touchstart',on);b.addEventListener('touchend',off);
+    b.addEventListener('click',function(e){on(e);setTimeout(function(){keys[name]=false;},120);});
+  }
+  bindButton('left','left');bindButton('right','right');bindButton('up','up');bindButton('down','down');
+
+  function readGamepad(){
+    var pads=null,g=null;
+    if(navigator.getGamepads){pads=navigator.getGamepads();}
+    else if(navigator.webkitGetGamepads){pads=navigator.webkitGetGamepads();}
+    if(pads&&pads.length){g=pads[0];}
+    if(!g)return false;
+    if(g.axes&&g.axes.length>=2){
+      if(g.axes[0]<-0.25)px-=speed;
+      if(g.axes[0]>0.25)px+=speed;
+      if(g.axes[1]<-0.25)py-=speed;
+      if(g.axes[1]>0.25)py+=speed;
+    }
+    if(g.buttons&&g.buttons.length>=16){
+      if(g.buttons[14]&&g.buttons[14].pressed)px-=speed;
+      if(g.buttons[15]&&g.buttons[15].pressed)px+=speed;
+      if(g.buttons[12]&&g.buttons[12].pressed)py-=speed;
+      if(g.buttons[13]&&g.buttons[13].pressed)py+=speed;
+    }
+    status.innerHTML='Gamepad erkannt.';
+    return true;
+  }
+  function loop(){
+    if(keys.left)px-=speed;if(keys.right)px+=speed;if(keys.up)py-=speed;if(keys.down)py+=speed;
+    readGamepad();clamp();draw();
+    if(window.requestAnimationFrame)window.requestAnimationFrame(loop);else setTimeout(loop,16);
+  }
+  draw();loop();
+})();
+</script>
+</body>
+</html>
