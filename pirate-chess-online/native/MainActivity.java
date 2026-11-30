@@ -18,6 +18,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 
 /** Schlanke native Android-Hülle mit sicherer HTTPS-Origin für den WebRTC-Spielclient. */
 public class MainActivity extends Activity {
@@ -77,7 +79,20 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        webView.loadUrl("https://" + APP_HOST + "/index.html");
+        // Die Startseite direkt aus der APK laden: kein DNS- oder HTTP-Aufruf nötig.
+        // Die HTTPS-Basis hält WebRTC und lokale JS/CSS-Assets auf einer sicheren Origin.
+        try (InputStream page = getAssets().open("index.html")) {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = page.read(buffer)) != -1) bytes.write(buffer, 0, count);
+            String html = new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+            webView.loadDataWithBaseURL("https://" + APP_HOST + "/", html, "text/html", "UTF-8", null);
+        } catch (IOException e) {
+            webView.loadDataWithBaseURL("https://" + APP_HOST + "/",
+                "<h2>App-Dateien fehlen</h2><p>Bitte die APK erneut installieren.</p>",
+                "text/html", "UTF-8", null);
+        }
     }
 
     public class AndroidBridge {

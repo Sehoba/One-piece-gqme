@@ -26,8 +26,8 @@ cp "$repo_dir/assets/icon-only.png" "$build_dir/res/drawable/icon.png"
   -R "$build_dir/compiled.zip" \
   --min-sdk-version 24 \
   --target-sdk-version 35 \
-  --version-code 1 \
-  --version-name 1.0.0 \
+  --version-code 2 \
+  --version-name 1.0.1 \
   -A "$repo_dir/dist" \
   --java "$build_dir/gen"
 
@@ -54,7 +54,7 @@ if [[ ! -f "$keystore_path" ]]; then
     -validity 3650 -dname 'CN=Grand Line Chess Test,O=Independent Game, C=DE' -noprompt >/dev/null 2>&1
 fi
 
-output_path="$build_dir/outputs/GrandLineChess-v1.0-Android.apk"
+output_path="$build_dir/outputs/GrandLineChess-v1.0.1-Android.apk"
 "$tools_dir/apksigner" sign --ks "$keystore_path" --ks-key-alias grandline \
   --ks-pass 'pass:grandline-dev-pass' --key-pass 'pass:grandline-dev-pass' \
   --out "$output_path" "$build_dir/aligned.apk"
