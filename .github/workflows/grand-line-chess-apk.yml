@@ -26,8 +26,9 @@ jobs:
           java-version: '21'
       - name: Install Android SDK Platform 36
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0'
+          SDKMGR="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/16.0/bin/sdkmanager"
+          yes | "$SDKMGR" --licenses >/dev/null || true
+          "$SDKMGR" --install 'platforms;android-36' 'build-tools;36.0.0'
       - name: Dependencies, tests and web bundle
         run: |
           npm install --no-audit --no-fund
