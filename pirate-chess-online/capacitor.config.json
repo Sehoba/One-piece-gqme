@@ -1,0 +1,8 @@
+{
+  "appId": "de.sehoba.grandlinechess",
+  "appName": "Grand Line Chess",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

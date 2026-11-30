@@ -1,0 +1,8 @@
+node_modules/
+dist/
+android/
+build-native/
+assets/*.png
+*.keystore
+*.apk
+*.idsig
