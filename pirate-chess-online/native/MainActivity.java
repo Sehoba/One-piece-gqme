@@ -18,7 +18,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URLConnection;
 
 /** Schlanke native Android-Hülle mit sicherer HTTPS-Origin für den WebRTC-Spielclient. */
 public class MainActivity extends Activity {
@@ -56,7 +55,7 @@ public class MainActivity extends Activity {
                 if (path.contains("..") || path.contains("%") || path.contains("\\")) return null;
                 try {
                     String local = path.substring(1);
-                    InputStream stream = getAssets().open("web/" + local);
+                    InputStream stream = getAssets().open(local);
                     String mime = local.endsWith(".js") ? "application/javascript" :
                         local.endsWith(".css") ? "text/css" :
                         local.endsWith(".svg") ? "image/svg+xml" :
