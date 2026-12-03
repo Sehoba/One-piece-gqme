@@ -1,3 +1,8 @@
-git remote add Herkunft https://github.com/Sehoba/One-piece-gqme.git
- git branch -M main 
-git push -u Herkunft main
+node_modules/
+dist/
+build/
+.env
+.DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
